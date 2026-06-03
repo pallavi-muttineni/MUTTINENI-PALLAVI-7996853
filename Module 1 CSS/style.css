@@ -1,0 +1,94 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+nav{
+    background-color: #333;
+    padding: 15px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover{
+    color: yellow;
+}
+#welcomeBanner{
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 24px;
+}
+
+.highlight{
+    background-color: yellow;
+    font-weight: bold;
+    padding: 5px;
+}
+
+section{
+    background-color: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px gray;
+}
+
+.eventImage{
+    border: 3px solid black;
+    padding: 5px;
+    width: 150px;
+    height: 120px;
+}
+
+.eventImage:hover{
+    transform: scale(1.05);
+    transition: 0.5s;
+}
+
+form{
+    border: 2px solid black;
+    padding: 20px;
+    width: 300px;
+}
+
+input,
+select,
+textarea{
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+button{
+    background-color: blue;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: darkblue;
+}
+
+table{
+    border-spacing: 10px;
+}
+
+footer{
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}

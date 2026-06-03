@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Local Community Event Portal</title>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#registration">Registration</a>
+<a href="#contact">Contact</a>
+<a href="help.html" target="_blank">Help</a>
+</nav>
+
+<!-- Welcome Banner -->
+
+<div id="welcomeBanner">
+Welcome to Local Community Event Portal
+</div>
+
+<p>
+Special Offer:
+<span style="color:red;font-weight:bold;">
+70% Discount on Registrations
+</span>
+</p>
+
+<p class="highlight">
+Register before deadline!
+</p>
+
+<!-- Home -->
+
+<section id="home">
+<h2>Welcome Home</h2>
+<p>
+Explore local events and register online.
+</p>
+</section>
+
+<!-- Event Gallery -->
+
+<section id="events">
+
+<h2>Past Event Gallery</h2>
+
+<table>
+
+<tr>
+<td>
+<img src="images/event1.jpg" class="eventImage" alt="Dance Event">
+<p>Dance Event</p>
+</td>
+
+<td>
+<img src="images/event2.jpg" class="eventImage" alt="Sports Event">
+<p>Sports Event</p>
+</td>
+
+<td>
+<img src="images/event3.jpg" class="eventImage" alt="Music Event">
+<p>Music Event</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<img src="images/event4.jpg" class="eventImage" alt="Workshop Event">
+<p>Workshop Event</p>
+</td>
+
+<td>
+<img src="images/event5.jpg" class="eventImage" alt="Food Event">
+<p>Food Event</p>
+</td>
+
+<td>
+<img src="images/event1.jpg"
+id="zoomImage"
+class="eventImage"
+ondblclick="enlargeImage()"
+alt="Double Click Image">
+<p>Double Click to Enlarge</p>
+</td>
+</tr>
+
+</table>
+
+<h3>Upcoming Events</h3>
+
+<table border="1">
+
+<tr>
+<th>Event</th>
+<th>Date</th>
+<th>Venue</th>
+</tr>
+
+<tr>
+<td>Dance Festival</td>
+<td>10-06-2026</td>
+<td>Town Hall</td>
+</tr>
+
+<tr>
+<td>Sports Meet</td>
+<td>15-06-2026</td>
+<td>Stadium</td>
+</tr>
+
+<tr>
+<td>Music Night</td>
+<td>20-06-2026</td>
+<td>Community Center</td>
+</tr>
+<tr>
+<td>Food</td>
+<td>20-06-2026</td>
+<td>Exhibition Hall</td>
+</tr>
+<tr>
+<td>Work Shop</td>
+<td>20-06-2026</td>
+<td>Conference hall</td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- Registration -->
+
+<section id="registration">
+
+<h2>Event Registration Form</h2>
+
+<form onsubmit="showMessage();return false;">
+
+Name:
+<input type="text" placeholder="Enter Name">
+
+Email:
+<input type="email" placeholder="Enter Email" required>
+
+Phone:
+<input id="phone"
+type="text"
+placeholder="Enter Phone Number"
+onblur="validatePhone()">
+
+Date:
+<input type="date">
+
+Event Type:
+
+<select onchange="showFee(this.value)">
+
+<option value="">Select Event</option>
+<option value="Dance">Dance</option>
+<option value="Sports">Sports</option>
+<option value="Music">Music</option>
+
+</select>
+
+<p id="fee">
+Event Fee:
+</p>
+
+Message:
+
+<textarea placeholder="Write a Message"></textarea>
+
+<button type="submit">
+Submit Registration
+</button>
+
+<output id="result"></output>
+
+</form>
+
+<h3>Feedback</h3>
+
+<textarea
+id="feedback"
+onkeyup="countChars()">
+</textarea>
+
+<p>
+Characters:
+<span id="count">0</span>
+</p>
+
+</section>
+
+<!-- Local Storage -->
+
+<section id="storageSection">
+
+<h2>Save Preferences</h2>
+
+<button onclick="savePreference()">
+Save Event
+</button>
+
+<button onclick="loadPreference()">
+Load Event
+</button>
+
+<p id="savedData"></p>
+
+</section>
+
+<!-- Geolocation -->
+
+<section id="locationSection">
+
+<h2>Find Nearby Events</h2>
+
+<button onclick="getLocation()">
+Find My Location
+</button>
+
+<p id="locationResult"></p>
+
+</section>
+
+<!-- Video -->
+
+<section id="contact">
+
+<h2>Event Video</h2>
+
+<video width="350"
+controls
+oncanplay="videoReady()">
+
+<source
+src="video/event.mp4"
+type="video/mp4">
+
+</video>
+
+<p id="videoMessage"></p>
+
+<h3>Contact Us</h3>
+
+<p>Email: events@gmail.com</p>
+<p>Phone: 9876543210</p>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+<p>
+© 2026 Local Community Event Portal
+</p>
+</footer>
+
+<script>
+
+function showMessage(){
+
+document.getElementById("result")
+.innerHTML=
+"Registration Submitted Successfully";
+
+}
+
+function showFee(event){
+
+let fee="";
+
+if(event=="Dance"){
+fee="100";
+}
+else if(event=="Sports"){
+fee="200";
+}
+else if(event=="Music"){
+fee="300";
+}
+
+document.getElementById("fee")
+.innerHTML=
+"Event Fee: ₹" + fee;
+
+}
+
+function validatePhone(){
+
+let phone =
+document.getElementById("phone").value;
+
+if(phone.length!=10){
+
+alert("Enter valid phone number");
+
+}
+
+}
+
+function countChars(){
+
+let text =
+document.getElementById("feedback").value;
+
+document.getElementById("count")
+.innerHTML=text.length;
+
+}
+
+function enlargeImage(){
+
+document.getElementById("zoomImage")
+.style.width="250px";
+
+}
+
+function videoReady(){
+
+document.getElementById("videoMessage")
+.innerHTML=
+"Video ready to play";
+
+}
+
+function savePreference(){
+
+localStorage.setItem(
+"event",
+"Music Event"
+);
+
+alert("Preference Saved");
+
+}
+
+function loadPreference(){
+
+let event =
+localStorage.getItem("event");
+
+document.getElementById("savedData")
+.innerHTML=
+"Saved Event: " + event;
+
+}
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation
+.getCurrentPosition(showPosition);
+
+}
+else{
+
+document.getElementById("locationResult")
+.innerHTML=
+"Geolocation not supported";
+
+}
+
+}
+
+function showPosition(position){
+
+document.getElementById("locationResult")
+.innerHTML=
+
+"Latitude: "
++ position.coords.latitude
+
++ "<br>Longitude: "
++ position.coords.longitude;
+
+}
+
+</script>
+
+</body>
+</html>
